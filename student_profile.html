@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Student Profile</title>
+    <style>
+        :root { --navy: #1e3a8a; --blue: #2563eb; --canvas: #f8fafc; --surface: #ffffff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #cbd5e1; font-family: sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .app-screen { width: 100%; max-width: 412px; min-height: 732px; max-height: 732px; background: var(--canvas); border: 8px solid #1e293b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
+        .header { display: flex; align-items: center; gap: 15px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; margin-bottom: 16px; }
+        .header h2 { font-size: 20px; color: var(--navy); }
+        .back-btn { background: #e2e8f0; border: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+        .scroll-container { flex: 1; overflow-y: scroll; padding-right: 6px; }
+        .scroll-container::-webkit-scrollbar { width: 6px; }
+        .scroll-container::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .scroll-container::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 10px; }
+        .profile-card { background: var(--surface); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+        .profile-card h3 { font-size: 15px; color: var(--navy); margin-bottom: 12px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; }
+        .info-row { font-size: 13px; color: #334155; margin-bottom: 8px; line-height: 1.4; }
+        .editable { color: var(--blue); font-weight: 600; cursor: pointer; border-bottom: 1px dotted var(--blue); }
+    </style>
+</head>
+<body>
+<div class="app-screen">
+    <header class="header">
+        <button class="back-btn" onclick="location.href='index.html'">Back</button>
+        <h2>Student Profile</h2>
+    </header>
+    <div class="scroll-container">
+        <div class="profile-card">
+            <h3>Personal Details</h3>
+            <div class="info-row">Full Name: <span id="studentName" class="editable" ondblclick="editField('studentName')">Anna Smith</span></div>
+            <div class="info-row">Student ID: <span id="studentID" class="editable" ondblclick="editField('studentID')">MCK202699</span></div>
+            <div class="info-row">Email: <span id="studentEmail" class="editable" ondblclick="editField('studentEmail')">anna.smith@student.mckl.edu</span></div>
+        </div>
+        <div class="profile-card">
+            <h3>Academic Registration</h3>
+            <div class="info-row">Programme: Foundation in Science</div>
+            <div class="info-row">Intake Batch: January 2026</div>
+            <div class="info-row">Academic Status: Active Enrollment</div>
+        </div>
+        <div class="profile-card">
+            <h3>Campus Facilities</h3>
+            <div class="info-row">Library Pass: Activated</div>
+            <div class="info-row">WiFi Access: Connected (Student-Net)</div>
+            <div class="info-row">Lab Clearance: Granted (Block B)</div>
+        </div>
+        <div class="profile-card">
+            <h3>Financial Status</h3>
+            <div class="info-row">Semester Fees: Fully Paid</div>
+            <div class="info-row">Library Fines: MYR 0.00 (Clear)</div>
+        </div>
+        <div class="profile-card">
+            <h3>Emergency Contact</h3>
+            <div class="info-row">Contact Person: Jane Smith (Mother)</div>
+            <div class="info-row">Phone Number: +60 12-345 6789</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Restores data automatically upon browser refresh
+    window.onload = function() {
+        const fields = ['studentName', 'studentID', 'studentEmail'];
+        fields.forEach(fieldId => {
+            try {
+                const savedValue = localStorage.getItem('saved_' + fieldId);
+                if (savedValue) {
+                    document.getElementById(fieldId).innerText = savedValue;
+                }
+            } catch (e) {
+                console.error("Storage read failed:", e);
+            }
+        });
+    };
+
+    // Handles double-click editing with full data protection
+    function editField(fieldId) {
+        let el = document.getElementById(fieldId);
+        let newValue = prompt("Update Field Value:", el.innerText);
+        
+        // 1. Validation check: Prevents empty changes or blank strings
+        if (newValue === null || newValue.trim() === "") {
+            alert("Error: Input value cannot be left blank.");
+            return;
+        }
+        
+        // 2. Exception block: Handles memory write or browser storage errors safely
+        try {
+            el.innerText = newValue.trim();
+            localStorage.setItem('saved_' + fieldId, newValue.trim());
+        } catch (error) {
+            alert("Application Error: Unable to save changes to memory.");
+            console.error("Storage write exception caught:", error);
+        }
+    }
+</script>
+</body>
+</html>

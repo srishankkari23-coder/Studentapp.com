@@ -1,0 +1,38 @@
+/* --- Fixed Mobile Screen Container --- */
+.app-screen { 
+    width: 100%; 
+    max-width: 412px; 
+    min-height: 732px; 
+    max-height: 732px; 
+    background-color: var(--bg-canvas); 
+    border: 8px solid #1e293b; 
+    border-radius: 16px; 
+    padding: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    position: relative; /* CRITICAL: Keeps absolute children locked inside this box */
+    overflow: hidden; 
+}
+
+/* --- FIXED INDEX POPUP DRAWER STYLING --- */
+.modal-blur-overlay { 
+    position: absolute; /* Relative to .app-screen now! */
+    top: 0; 
+    left: 0; 
+    width: 100%; /* Will only be 412px wide now */
+    height: 100%; /* Will stay perfectly inside the mobile screen height */
+    background: rgba(15, 23, 42, 0.4); 
+    display: none; 
+    justify-content: center; 
+    align-items: flex-end; 
+    z-index: 1000; 
+}
+
+.drawer-content-box { 
+    width: 100%; 
+    background: var(--card-surface); 
+    border-radius: 16px 16px 0 0; 
+    padding: 24px 20px; 
+    transform: translateY(100%); 
+    transition: transform 0.25s ease; 
+}
